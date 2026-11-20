@@ -1,0 +1,40 @@
+diff --git a/dll/kernel32/fileapi.cpp b/dll/kernel32/fileapi.cpp
+index a4c52db..1df4726 100644
+--- a/dll/kernel32/fileapi.cpp
++++ b/dll/kernel32/fileapi.cpp
+@@ -1590,6 +1590,23 @@ DWORD WINAPI GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh) {
+ 	return static_cast<DWORD>(uSize & 0xFFFFFFFFu);
+ }
+ 
++BOOL WINAPI GetFileSizeEx(HANDLE hFile, PLARGE_INTEGER lpFileSize) {
++	HOST_CONTEXT_GUARD();
++	DEBUG_LOG("GetFileSizeEx(%p, %p)\n", hFile, lpFileSize);
++	auto file = wibo::handles().getAs<FileObject>(hFile);
++	if (!file || !file->valid()) {
++		setLastError(ERROR_INVALID_HANDLE);
++		return FALSE;
++	}
++	struct stat st{};
++	if (fstat(file->fd, &st) != 0) {
++		setLastErrorFromErrno();
++		return FALSE;
++	}
++	lpFileSize->QuadPart = st.st_size;
++	return TRUE;
++}
++
+ BOOL WINAPI GetFileTime(HANDLE hFile, LPFILETIME lpCreationTime, LPFILETIME lpLastAccessTime,
+ 						LPFILETIME lpLastWriteTime) {
+ 	HOST_CONTEXT_GUARD();
+diff --git a/dll/kernel32/fileapi.h b/dll/kernel32/fileapi.h
+index b716258..c8e2ef3 100644
+--- a/dll/kernel32/fileapi.h
++++ b/dll/kernel32/fileapi.h
+@@ -109,6 +109,7 @@ BOOL WINAPI CreateDirectoryA(LPCSTR lpPathName, LPSECURITY_ATTRIBUTES lpSecurity
+ BOOL WINAPI RemoveDirectoryA(LPCSTR lpPathName);
+ BOOL WINAPI SetFileAttributesA(LPCSTR lpFileName, DWORD dwFileAttributes);
+ DWORD WINAPI GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh);
++BOOL WINAPI GetFileSizeEx(HANDLE hFile, PLARGE_INTEGER lpFileSize);
+ BOOL WINAPI GetFileTime(HANDLE hFile, LPFILETIME lpCreationTime, LPFILETIME lpLastAccessTime,
+ 						LPFILETIME lpLastWriteTime);
+ BOOL WINAPI SetFileTime(HANDLE hFile, const FILETIME *lpCreationTime, const FILETIME *lpLastAccessTime,

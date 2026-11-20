@@ -1,0 +1,2 @@
+# zig-patch matches lines exactly
+*.patch text eol=lf

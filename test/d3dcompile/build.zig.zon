@@ -1,0 +1,16 @@
+.{
+    .name = .wibo_d3dcompile_test,
+    .fingerprint = 0x844192476e5a36d6,
+    .version = "0.0.0",
+    .zig_version = "0.17.1",
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .wibo = .{ .path = "../.." },
+        // installs d3dcompiler_47.dll (fxc.recipes, fxc.lock)
+        .msvcup = .{
+            .url = "git+https://github.com/marler8997/msvcup#d7ae687270b63b6189d4fe6befe1cb48113daa0c",
+            .hash = "msvcup-0.0.0-Rxc49dtyBQAgY54j2P92L2Fcy82Zn9lASEQrZtZxqahr",
+        },
+    },
+    .paths = .{""},
+}

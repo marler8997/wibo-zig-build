@@ -1,0 +1,2 @@
+# fxc, the D3D11 shader compiler, and the d3dcompiler_47.dll it loads
+fxc-{version} version={version} "fileName=Installers/Windows SDK for Windows Store Apps Tools-*"

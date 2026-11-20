@@ -1,0 +1,29 @@
+Don't export the trampolines' weak symbols on macOS
+
+LJMP32 and LJMP64 switch between 64-bit and 32-bit code by storing the address
+just after the jump in .data, then jumping through it. In a trampoline, that
+address is inside a function that's exported and weak.
+
+When such a function is called, zig's Mach-O linker (0.17.1) makes a stub for it,
+then uses the stub's address for every other reference to the function too. The
+jumps land in __stubs instead of just after the jump, and wibo crashes:
+
+https://github.com/marler8997/zig-bugs/tree/master/compiler/macho-weak-symbol-data-reference-uses-stub
+
+.private_extern keeps the symbols inside wibo, so the linker makes no stubs for
+them. Nothing outside wibo uses them, and duplicates are still merged.
+
+This can be removed once zig's linker is fixed.
+
+diff --git a/src/macros.S b/src/macros.S
+index ef7ac45..73939a8 100644
+--- a/src/macros.S
++++ b/src/macros.S
+@@ -19,6 +19,7 @@
+ 	SYMBOL_NAME(NAME) :
+ #else
+ #define ASM_WEAK(NAME, TYPE)                                                                                           \
++	.private_extern SYMBOL_NAME(NAME);                                                                                 \
+ 	.globl SYMBOL_NAME(NAME);                                                                                          \
+ 	.weak_definition SYMBOL_NAME(NAME);                                                                                \
+ 	ASM_TYPE(SYMBOL_NAME(NAME), TYPE)                                                                                  \
