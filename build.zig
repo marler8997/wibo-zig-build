@@ -20,6 +20,8 @@ pub fn build(b: *std.Build) void {
             b.path("patches/getfilesizeex.patch"),
             // works around a bug in zig's Mach-O linker, explained in the patch
             b.path("patches/macos-weak-symbols.patch"),
+            // programs that use zig's std need it, to write to stderr (https://github.com/decompals/wibo/pull/178 adds it)
+            b.path("patches/peb-std-handles.patch"),
         },
     }).namedLazyPath("patched");
     const mimalloc = b.dependency("mimalloc", .{});
@@ -240,6 +242,7 @@ const fixture_bins = [_]Fixture{
     .{ .name = "test_fpu_state" },             .{ .name = "test_movefileex" },
     .{ .name = "test_heapvalidate" },          .{ .name = "test_init_once_execute" },
     .{ .name = "test_gettickcount64" },        .{ .name = "test_sethandlecount" },
+    .{ .name = "test_peb_std_handles" },
     .{ .name = "test_slist_interlocked" },     .{ .name = "test_locale_ex" },
     .{ .name = "test_sync_ex" },
     .{ .name = "test_fixed_clock", .libs = &.{"ntdll"}, .env = &.{ .{ "SOURCE_DATE_EPOCH", "1071482016" }, .{ "TZ", "UTC0" } } },
