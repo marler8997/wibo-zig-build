@@ -2,7 +2,7 @@
 
 [wibo](https://github.com/decompals/wibo) (a minimal loader for simple command-line Windows
 programs on Linux and macOS), built with `zig build`. Builds what wibo's own `CMakeLists.txt`
-builds, at the version pinned in `build.zig.zon` (1.3.0), with nothing but Zig.
+builds, at the version pinned in `build.zig.zon` (1.3.0 and one commit), with nothing but Zig.
 
 ```
 zig build                      # zig-out/bin/wibo

@@ -5,10 +5,11 @@
     .zig_version = "0.17.1",
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
-        // wibo 1.3.0
+        // wibo 1.3.0-1-gf951cde (1.3.0, and https://github.com/decompals/wibo/pull/178, which programs
+        // that use zig's std need, to write to stderr)
         .upstream = .{
-            .url = "git+https://github.com/decompals/wibo#1f56e4ee285ce77dadbd722d777dadd121414d5e",
-            .hash = "N-V-__8AACntEQB5rkkl-f3qlYoOXYVoJ_75zH_h4pjXxh1G",
+            .url = "git+https://github.com/decompals/wibo#f951cde500ebb092533b9259cd747cef8c1e6952",
+            .hash = "N-V-__8AAKTxEQDFq6-qHZd5pEm_fgAiNmNyTvrux-HCvYqf",
         },
         // the commit wibo 1.3.0's CMakeLists.txt pins
         .mimalloc = .{

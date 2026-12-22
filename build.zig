@@ -20,8 +20,6 @@ pub fn build(b: *std.Build) void {
             b.path("patches/getfilesizeex.patch"),
             // works around a bug in zig's Mach-O linker, explained in the patch
             b.path("patches/macos-weak-symbols.patch"),
-            // programs that use zig's std need it, to write to stderr (https://github.com/decompals/wibo/pull/178 adds it)
-            b.path("patches/peb-std-handles.patch"),
         },
     }).namedLazyPath("patched");
     const mimalloc = b.dependency("mimalloc", .{});
@@ -111,7 +109,7 @@ pub fn build(b: *std.Build) void {
     mod.addIncludePath(b.addWriteFiles().add("version_info.h", b.fmt(
         \\#pragma once
         \\namespace wibo {{
-        \\constexpr const char kVersionString[] = "1.3.0 ({s} {s})";
+        \\constexpr const char kVersionString[] = "1.3.0-1-gf951cde ({s} {s})";
         \\}}
         \\
     , .{ if (macos) "Darwin" else "Linux", if (t.cpu.arch == .x86) "i686" else "x86_64" })).dirname());
